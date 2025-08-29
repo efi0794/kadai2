@@ -1,0 +1,16 @@
+<h1>新規投稿</h1>
+
+<% if @post.errors.any? %>
+  <div style="color:red;">
+    <%= @post.errors.full_messages.join(", ") %>
+  </div>
+<% end %>
+
+<%= form_with model: @post do |f| %>
+  <p>タイトル<br><%= f.text_field :title %></p>
+  <p>本文<br><%= f.text_area :body, rows: 6 %></p>
+  <p>操作パスワード<br><%= f.password_field :post_password %></p>
+  <%= f.submit "投稿する" %>
+<% end %>
+
+<p><%= link_to "一覧に戻る", posts_path %></p>

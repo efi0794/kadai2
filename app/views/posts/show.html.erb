@@ -1,0 +1,15 @@
+<h1><%= @post.title %></h1>
+
+<p style="white-space:pre-wrap;"><%= @post.body %></p>
+
+<p>
+  <%= link_to "一覧に戻る", posts_path %> |
+  <%= link_to "編集", edit_post_path(@post) %>
+</p>
+
+<hr>
+<h3>この投稿を削除</h3>
+<%= form_with model: @post, url: post_path(@post), method: :delete do |f| %>
+  <p>操作パスワード<br><%= f.password_field :post_password %></p>
+  <%= f.submit "削除する", data: { turbo_confirm: "本当に削除しますか？" } %>
+<% end %>
